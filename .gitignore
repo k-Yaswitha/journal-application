@@ -1,0 +1,11 @@
+*.class
+WebContent/WEB-INF/classes/
+*.log
+*.war
+*.ear
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
