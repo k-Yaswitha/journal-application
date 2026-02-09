@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoir - Your Personal Journal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">Memoir</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="entries">Entries</button>
+                <button class="nav-btn" data-view="new">New Entry</button>
+                <button class="nav-btn" data-view="calendar">Calendar</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Entries View -->
+        <section class="view active" id="entries-view">
+            <div class="entries-header">
+                <h2 class="view-title">Your Journal</h2>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search entries..." class="search-input">
+                </div>
+            </div>
+            <div class="entries-grid" id="entries-grid">
+                <div class="loading-state">Loading your thoughts...</div>
+            </div>
+        </section>
+
+        <!-- New Entry View -->
+        <section class="view" id="new-view">
+            <div class="editor-container">
+                <div class="editor-header">
+                    <input type="text" id="entry-title" class="entry-title-input" placeholder="Entry Title">
+                    <div class="entry-meta">
+                        <span class="entry-date" id="current-date"></span>
+                        <select id="entry-mood" class="mood-select">
+                            <option value="">Select mood...</option>
+                            <option value="happy">😊 Happy</option>
+                            <option value="peaceful">😌 Peaceful</option>
+                            <option value="thoughtful">🤔 Thoughtful</option>
+                            <option value="excited">🎉 Excited</option>
+                            <option value="sad">😢 Sad</option>
+                            <option value="anxious">😰 Anxious</option>
+                            <option value="grateful">🙏 Grateful</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea id="entry-content" class="entry-textarea" placeholder="What's on your mind today?"></textarea>
+                <div class="editor-actions">
+                    <button class="btn btn-secondary" id="clear-btn">Clear</button>
+                    <button class="btn btn-primary" id="save-btn">Save Entry</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar View -->
+        <section class="view" id="calendar-view">
+            <div class="calendar-header">
+                <h2 class="view-title">Journal Calendar</h2>
+                <div class="calendar-controls">
+                    <button class="calendar-nav" id="prev-month">&larr;</button>
+                    <span class="calendar-month" id="calendar-month"></span>
+                    <button class="calendar-nav" id="next-month">&rarr;</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+        </section>
+    </main>
+
+    <!-- Entry Detail Modal -->
+    <div class="modal" id="entry-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title"></h3>
+                <div class="modal-meta">
+                    <span class="modal-date" id="modal-date"></span>
+                    <span class="modal-mood" id="modal-mood"></span>
+                </div>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="delete-btn">Delete</button>
+                <button class="btn btn-secondary" id="edit-btn">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
